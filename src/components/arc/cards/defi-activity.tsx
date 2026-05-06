@@ -20,7 +20,7 @@ const defiCategories = [
 
 export function DefiActivity({ stats }: Props) {
   return (
-    <Card className="bg-card/50 border-border/50">
+    <Card className="glass-card bg-card/60 border-border/40">
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <Landmark className="w-4 h-4 text-emerald-500" />

@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Arc Testnet Stats Checker - Blockchain Wallet Analytics",
-  description: "Comprehensive blockchain wallet analytics tool for the Arc Testnet network. Check wallet stats, portfolio, tokens, NFTs, and more.",
-  keywords: ["Arc Testnet", "blockchain", "wallet analytics", "USDC", "EVM", "web3"],
+  title: "ChainScope - Your Multi-Chain Analytics Powerhouse",
+  description: "Deep wallet analytics, airdrop tracking, and cross-chain insights. Comprehensive blockchain tools for Arc Testnet and beyond.",
+  keywords: ["ChainScope", "blockchain", "wallet analytics", "airdrop tracker", "Arc Testnet", "USDC", "EVM", "web3", "multi-chain"],
   icons: {
     icon: "/logo.svg",
   },

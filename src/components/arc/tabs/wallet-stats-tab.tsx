@@ -15,6 +15,11 @@ import { DefiActivity } from '../cards/defi-activity';
 import { TokenAnalysis } from '../cards/token-analysis';
 import { ContractDeploy } from '../cards/contract-deploy';
 import { ProtocolsTable } from '../cards/protocols-table';
+import { WalletHealthScore } from '../cards/wallet-health-score';
+import { TransactionFlow } from '../cards/transaction-flow';
+import { GasFeeTimeline } from '../cards/gas-fee-timeline';
+import { InteractionRadar } from '../cards/interaction-radar';
+import { WalletComparison } from '../cards/wallet-comparison';
 
 interface Props {
   addressDetails: AddressDetails | null;
@@ -52,8 +57,8 @@ export function WalletStatsTab({
     {
       icon: Activity,
       label: 'Interactions',
-      color: 'text-emerald-500',
-      bgColor: 'bg-emerald-500/10',
+      color: 'text-cyan-500',
+      bgColor: 'bg-cyan-500/10',
       metrics: [
         { label: 'Total', value: stats.totalTransactions },
         { label: 'Out', value: stats.outTransactions },
@@ -65,8 +70,8 @@ export function WalletStatsTab({
     {
       icon: Building2,
       label: 'Interacted Contracts',
-      color: 'text-cyan-500',
-      bgColor: 'bg-cyan-500/10',
+      color: 'text-teal-500',
+      bgColor: 'bg-teal-500/10',
       metrics: [
         { label: 'Unique', value: stats.uniqueContracts },
         { label: 'Deploy', value: stats.deployCount || '-' },
@@ -110,8 +115,8 @@ export function WalletStatsTab({
     {
       icon: Wallet,
       label: 'Balance (USDC)',
-      color: 'text-teal-500',
-      bgColor: 'bg-teal-500/10',
+      color: 'text-emerald-500',
+      bgColor: 'bg-emerald-500/10',
       metrics: [
         { label: 'USD', value: stats.balanceUSD },
         { label: '', value: stats.balanceNative },
@@ -121,8 +126,8 @@ export function WalletStatsTab({
     {
       icon: Layers,
       label: 'Staking & Liquidity',
-      color: 'text-purple-500',
-      bgColor: 'bg-purple-500/10',
+      color: 'text-violet-500',
+      bgColor: 'bg-violet-500/10',
       metrics: [
         { label: 'Total', value: stats.stakingActivities },
         { label: 'Unique', value: stats.stakingProtocols },
@@ -132,8 +137,8 @@ export function WalletStatsTab({
     {
       icon: Repeat,
       label: 'Unique Tokens Trade',
-      color: 'text-blue-500',
-      bgColor: 'bg-blue-500/10',
+      color: 'text-sky-500',
+      bgColor: 'bg-sky-500/10',
       metrics: [
         { label: 'Total', value: stats.totalTrades },
         { label: 'Unique', value: stats.uniqueTokenTrades },
@@ -155,16 +160,21 @@ export function WalletStatsTab({
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
-      {/* Score + Activity Streak Row */}
+      {/* Wallet Health Score + Score Badge Row */}
       <motion.div variants={item} className="grid md:grid-cols-2 gap-4">
-        <ScoreBadge score={stats.score} rank={stats.rank} />
+        <WalletHealthScore stats={stats} />
         <ActivityStreakCard stats={stats} />
+      </motion.div>
+
+      {/* Score Badge Row */}
+      <motion.div variants={item}>
+        <ScoreBadge score={stats.score} rank={stats.rank} />
       </motion.div>
 
       {/* Stats Cards Grid */}
       <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {statCards.map((card) => (
-          <Card key={card.label} className="bg-card/50 border-border/50 hover:border-emerald-500/20 transition-colors">
+          <Card key={card.label} className="glass-card bg-card/60 border-border/40 card-hover-lift">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
@@ -173,7 +183,7 @@ export function WalletStatsTab({
                   </div>
                   <span className="text-sm font-medium">{card.label}</span>
                 </div>
-                <Badge variant="secondary" className={`text-xs ${card.change !== '0d' ? 'text-emerald-500 bg-emerald-500/10' : 'text-muted-foreground'}`}>
+                <Badge variant="secondary" className={`text-xs ${card.change !== '0d' ? 'text-cyan-500 bg-cyan-500/10' : 'text-muted-foreground'}`}>
                   {card.change}
                 </Badge>
               </div>
@@ -190,6 +200,18 @@ export function WalletStatsTab({
             </CardContent>
           </Card>
         ))}
+      </motion.div>
+
+      {/* Transaction Flow + Gas Fee Timeline */}
+      <motion.div variants={item} className="grid md:grid-cols-2 gap-4">
+        <TransactionFlow transactions={transactions} address={addressDetails?.hash || ''} />
+        <GasFeeTimeline transactions={transactions} />
+      </motion.div>
+
+      {/* Interaction Radar + Wallet Comparison */}
+      <motion.div variants={item} className="grid md:grid-cols-2 gap-4">
+        <InteractionRadar stats={stats} />
+        <WalletComparison stats={stats} />
       </motion.div>
 
       {/* Transaction Visualizer */}

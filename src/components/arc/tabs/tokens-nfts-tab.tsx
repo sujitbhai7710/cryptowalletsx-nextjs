@@ -33,7 +33,7 @@ export function TokensNftsTab({ tokenBalances, nfts, allTokens }: Props) {
   return (
     <div className="space-y-6">
       {/* Token Balances Header */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
@@ -86,7 +86,7 @@ export function TokensNftsTab({ tokenBalances, nfts, allTokens }: Props) {
 
       {/* Tokens List */}
       {subTab === 'tokens' && (
-        <Card className="bg-card/50 border-border/50">
+        <Card className="glass-card bg-card/60 border-border/40">
           <CardContent className="p-4">
             <div className="space-y-2">
               {filteredTokens.map((token) => (
@@ -123,7 +123,7 @@ export function TokensNftsTab({ tokenBalances, nfts, allTokens }: Props) {
 
       {/* NFTs List */}
       {subTab === 'nfts' && (
-        <Card className="bg-card/50 border-border/50">
+        <Card className="glass-card bg-card/60 border-border/40">
           <CardContent className="p-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {nfts.map((nft) => (

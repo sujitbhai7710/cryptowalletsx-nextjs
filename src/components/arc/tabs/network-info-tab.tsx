@@ -27,7 +27,7 @@ export function NetworkInfoTab() {
   return (
     <div className="space-y-6">
       {/* Network Details */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Globe className="w-4 h-4 text-emerald-500" />
@@ -58,7 +58,7 @@ export function NetworkInfoTab() {
       </Card>
 
       {/* RPC Endpoints */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Server className="w-4 h-4 text-cyan-500" />
@@ -81,7 +81,7 @@ export function NetworkInfoTab() {
       </Card>
 
       {/* Quick Links */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <ExternalLink className="w-4 h-4 text-purple-500" />
@@ -125,7 +125,7 @@ export function NetworkInfoTab() {
       </Card>
 
       {/* Available Features */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Wrench className="w-4 h-4 text-orange-500" />
@@ -148,7 +148,7 @@ export function NetworkInfoTab() {
       </Card>
 
       {/* Testnet Faucets */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Droplets className="w-4 h-4 text-blue-500" />

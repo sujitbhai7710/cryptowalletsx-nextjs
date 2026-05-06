@@ -11,15 +11,15 @@ interface Props {
 
 export function ActivityStreakCard({ stats }: Props) {
   return (
-    <Card className="bg-card/50 border-border/50">
+    <Card className="glass-card bg-card/60 border-border/40">
       <CardContent className="p-6">
         <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
-          <Flame className="w-4 h-4 text-emerald-500" />
+          <Flame className="w-4 h-4 text-cyan-500" />
           Activity Streak
         </h3>
         <div className="grid grid-cols-2 gap-3">
           <div className="flex items-center gap-2">
-            <Badge className="bg-emerald-500/15 text-emerald-500 border-emerald-500/30">
+            <Badge className="bg-cyan-500/15 text-cyan-500 border-cyan-500/30">
               <Flame className="w-3 h-3 mr-1" />
               {stats.currentStreak}
             </Badge>

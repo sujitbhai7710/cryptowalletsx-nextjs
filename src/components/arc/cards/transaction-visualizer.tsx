@@ -175,7 +175,7 @@ export function TransactionVisualizer({ transactions }: Props) {
   };
 
   return (
-    <Card className="bg-card/50 border-border/50">
+    <Card className="glass-card bg-card/60 border-border/40">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between flex-wrap gap-3">
           <div>
@@ -191,7 +191,7 @@ export function TransactionVisualizer({ transactions }: Props) {
                 key={ct.value}
                 variant={chartType === ct.value ? 'secondary' : 'ghost'}
                 size="sm"
-                className={`h-7 text-xs ${chartType === ct.value ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : ''}`}
+                className={`h-7 text-xs ${chartType === ct.value ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' : ''}`}
                 onClick={() => setChartType(ct.value)}
               >
                 {ct.label}
@@ -202,7 +202,7 @@ export function TransactionVisualizer({ transactions }: Props) {
       </CardHeader>
       <CardContent>
         {renderChart()}
-        <div className="mt-4 grid grid-cols-3 gap-4 pt-4 border-t border-border/50">
+        <div className="mt-4 grid grid-cols-3 gap-4 pt-4 border-t border-border/30">
           <div className="text-center">
             <p className="text-xs text-muted-foreground">This Year&apos;s Transactions</p>
             <p className="text-lg font-bold">{yearlyStats.total}</p>

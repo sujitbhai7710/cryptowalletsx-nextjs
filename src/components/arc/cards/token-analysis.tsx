@@ -71,7 +71,7 @@ export function TokenAnalysis({ tokenTransfers, allTokens }: Props) {
   }, [tokenAnalysis]);
 
   return (
-    <Card className="bg-card/50 border-border/50">
+    <Card className="glass-card bg-card/60 border-border/40">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between flex-wrap gap-3">
           <div>

@@ -19,7 +19,7 @@ export function TransactionsList({ transactions, address }: Props) {
   const addr = address.toLowerCase();
 
   return (
-    <Card className="bg-card/50 border-border/50">
+    <Card className="glass-card bg-card/60 border-border/40">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div>

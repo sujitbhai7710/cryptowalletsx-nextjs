@@ -108,7 +108,7 @@ export function SimulationsTab({ transactions, tokenTransfers, addressDetails }:
       </div>
 
       {/* Score Card */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardContent className="p-6 text-center">
           <Rocket className="w-10 h-10 mx-auto mb-3 text-emerald-500" />
           <h3 className="text-2xl font-bold gradient-text">{result.totalScore} Points</h3>
@@ -121,7 +121,7 @@ export function SimulationsTab({ transactions, tokenTransfers, addressDetails }:
       </Card>
 
       {/* Criteria Breakdown */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="text-base">Criteria Breakdown</CardTitle>
         </CardHeader>

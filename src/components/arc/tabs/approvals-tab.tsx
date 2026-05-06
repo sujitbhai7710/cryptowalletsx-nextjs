@@ -20,7 +20,7 @@ export function ApprovalsTab({ transactions, tokenTransfers }: Props) {
   return (
     <div className="space-y-6">
       {/* Security Info */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardContent className="p-6">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
@@ -53,7 +53,7 @@ export function ApprovalsTab({ transactions, tokenTransfers }: Props) {
       </Card>
 
       {/* Approvals List */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Shield className="w-4 h-4 text-amber-500" />

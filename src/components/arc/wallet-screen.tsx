@@ -2,14 +2,14 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, RefreshCw, Share2, Copy, Check, ExternalLink, Moon, Sun, Zap, Shield } from 'lucide-react';
-import { useState, useCallback } from 'react';
+import { ArrowLeft, RefreshCw, Copy, Check, ExternalLink, Moon, Sun, Zap, Shield, Home } from 'lucide-react';
+import { useState, useCallback, useMemo } from 'react';
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useWalletStore } from '@/store/wallet-store';
-import { truncateAddress } from '@/lib/arc-utils';
+import { truncateAddress, calculateWalletStats } from '@/lib/arc-utils';
 import type { AddressDetails, Transaction, TokenTransfer, TokenBalance, NFTItem, AllToken } from '@/lib/arc-types';
 import { WalletStatsTab } from './tabs/wallet-stats-tab';
 import { PortfolioTab } from './tabs/portfolio-tab';
@@ -17,6 +17,7 @@ import { ApprovalsTab } from './tabs/approvals-tab';
 import { SimulationsTab } from './tabs/simulations-tab';
 import { TokensNftsTab } from './tabs/tokens-nfts-tab';
 import { NetworkInfoTab } from './tabs/network-info-tab';
+import Link from 'next/link';
 
 export function WalletScreen() {
   const { address, activeTab, setActiveTab, reset } = useWalletStore();
@@ -38,11 +39,10 @@ export function WalletScreen() {
   const transactionsQuery = useQuery({
     queryKey: ['arc-transactions', address],
     queryFn: async () => {
-      // Fetch all pages of transactions (API returns 50 per page)
       const allTransactions: Transaction[] = [];
       let pageParams: Record<string, string> | null = null;
       let pageCount = 0;
-      const maxPages = 10; // Safety limit
+      const maxPages = 10;
 
       do {
         const queryParams = new URLSearchParams();
@@ -70,7 +70,6 @@ export function WalletScreen() {
       const res = await fetch(`/api/arc/address/${address}/token-balances`);
       if (!res.ok) throw new Error('Failed to fetch token balances');
       const data = await res.json();
-      // token-balances returns a flat array, other endpoints return {items: [...]}
       const items = Array.isArray(data) ? data : (data.items || []);
       return items as TokenBalance[];
     },
@@ -127,6 +126,19 @@ export function WalletScreen() {
     enabled: !!address,
   });
 
+  // Compute wallet stats for Twitter share
+  const walletStats = useMemo(() => {
+    if (!addressQuery.data || !transactionsQuery.data) return null;
+    return calculateWalletStats(
+      addressQuery.data,
+      transactionsQuery.data,
+      tokenTransfersQuery.data || [],
+      tokenBalancesQuery.data || [],
+      nftsQuery.data || [],
+      allTokensQuery.data || []
+    );
+  }, [addressQuery.data, transactionsQuery.data, tokenTransfersQuery.data, tokenBalancesQuery.data, nftsQuery.data, allTokensQuery.data]);
+
   const handleCopy = useCallback(() => {
     if (address) {
       navigator.clipboard.writeText(address);
@@ -147,6 +159,13 @@ export function WalletScreen() {
     ]).finally(() => setIsRefreshing(false));
   }, [addressQuery, transactionsQuery, tokenBalancesQuery, tokenTransfersQuery, nftsQuery, allTokensQuery]);
 
+  const handleShareTwitter = useCallback(() => {
+    if (!walletStats) return;
+    const tweet = `🚀 My Arc Testnet Stats on @ChainScope\n\n📊 Score: ${walletStats.score}/100 | Rank: ${walletStats.rank}\n🔄 Transactions: ${walletStats.totalTransactions}\n💸 Balance: ${walletStats.balanceUSD}\n🏗️ Contracts: ${walletStats.uniqueContracts}\n\nCheck yours → ${typeof window !== 'undefined' ? window.location.href : ''}`;
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweet)}`;
+    window.open(url, '_blank');
+  }, [walletStats]);
+
   const isLoading = addressQuery.isLoading || transactionsQuery.isLoading;
 
   const tabLabels = [
@@ -161,18 +180,20 @@ export function WalletScreen() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="h-16 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Button variant="ghost" size="icon" onClick={reset} className="shrink-0">
-                <ArrowLeft className="w-4 h-4" />
-              </Button>
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
+              <Link href="/">
+                <Button variant="ghost" size="icon" className="shrink-0" title="Back to Home">
+                  <Home className="w-4 h-4" />
+                </Button>
+              </Link>
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center shrink-0">
                 <Zap className="w-4 h-4 text-white" />
               </div>
               <Badge variant="secondary" className="gap-1 text-xs shrink-0">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
                 Arc Testnet
               </Badge>
             </div>
@@ -191,10 +212,10 @@ export function WalletScreen() {
           {/* Wallet Address Bar */}
           <div className="pb-3 flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/80">
-              <Shield className="w-3.5 h-3.5 text-emerald-500" />
+              <Shield className="w-3.5 h-3.5 text-cyan-500" />
               <span className="text-sm font-mono">{truncateAddress(address, 6)}</span>
               <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleCopy}>
-                {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                {copied ? <Check className="w-3 h-3 text-cyan-500" /> : <Copy className="w-3 h-3" />}
               </Button>
             </div>
             <div className="flex items-center gap-1">
@@ -218,8 +239,16 @@ export function WalletScreen() {
                 <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
                 Refresh
               </Button>
-              <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
-                <Share2 className="w-3 h-3" />
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-7 text-xs gap-1 hover:text-cyan-500"
+                onClick={handleShareTwitter}
+                disabled={!walletStats}
+              >
+                <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
                 Share
               </Button>
             </div>
@@ -228,7 +257,7 @@ export function WalletScreen() {
       </header>
 
       {/* Tab Navigation */}
-      <div className="sticky top-[104px] sm:top-[104px] z-40 bg-background/80 backdrop-blur-xl border-b border-border/50">
+      <div className="sticky top-[104px] sm:top-[104px] z-40 bg-background/80 backdrop-blur-xl border-b border-border/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)}>
             <TabsList className="w-full flex h-auto p-1 bg-transparent gap-0.5 overflow-x-auto custom-scrollbar">
@@ -236,7 +265,7 @@ export function WalletScreen() {
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="data-[state=active]:bg-emerald-500/15 data-[state=active]:text-emerald-600 dark:data-[state=active]:text-emerald-400 text-xs sm:text-sm px-2 sm:px-4 py-2 whitespace-nowrap rounded-lg transition-all"
+                  className="data-[state=active]:bg-cyan-500/15 data-[state=active]:text-cyan-600 dark:data-[state=active]:text-cyan-400 text-xs sm:text-sm px-2 sm:px-4 py-2 whitespace-nowrap rounded-lg transition-all"
                 >
                   {tab.label}
                 </TabsTrigger>
@@ -305,13 +334,13 @@ export function WalletScreen() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 bg-card/30 mt-auto">
+      <footer className="border-t border-border/40 bg-card/30 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-md bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+            <div className="w-5 h-5 rounded-md bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center">
               <Zap className="w-2.5 h-2.5 text-white" />
             </div>
-            <span className="text-xs gradient-text font-medium">Arc Stats Checker</span>
+            <span className="text-xs gradient-text font-medium">ChainScope</span>
           </div>
           <p className="text-xs text-muted-foreground">Chain ID: 5042002 • Data from Arcscan</p>
         </div>

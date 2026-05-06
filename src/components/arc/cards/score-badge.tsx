@@ -11,17 +11,17 @@ interface Props {
 
 const rankColors: Record<string, string> = {
   NEWBIE: 'text-gray-400 border-gray-400/30 bg-gray-400/10',
-  ADVENTURER: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
-  EXPLORER: 'text-blue-400 border-blue-400/30 bg-blue-400/10',
-  VETERAN: 'text-purple-400 border-purple-400/30 bg-purple-400/10',
+  ADVENTURER: 'text-cyan-400 border-cyan-400/30 bg-cyan-400/10',
+  EXPLORER: 'text-teal-400 border-teal-400/30 bg-teal-400/10',
+  VETERAN: 'text-violet-400 border-violet-400/30 bg-violet-400/10',
   LEGEND: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
 };
 
 const scoreColors: Record<string, string> = {
   NEWBIE: '#9ca3af',
-  ADVENTURER: '#34d399',
-  EXPLORER: '#60a5fa',
-  VETERAN: '#c084fc',
+  ADVENTURER: '#22d3ee',
+  EXPLORER: '#2dd4bf',
+  VETERAN: '#a78bfa',
   LEGEND: '#fbbf24',
 };
 
@@ -31,7 +31,7 @@ export function ScoreBadge({ score, rank }: Props) {
   const color = scoreColors[rank] || scoreColors.NEWBIE;
 
   return (
-    <Card className="bg-card/50 border-border/50">
+    <Card className="glass-card bg-card/60 border-border/40">
       <CardContent className="p-6 flex items-center gap-6">
         <div className="relative w-28 h-28 shrink-0">
           <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">

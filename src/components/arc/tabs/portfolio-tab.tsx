@@ -41,7 +41,7 @@ export function PortfolioTab({ tokenBalances, nfts, allTokens, addressDetails }:
   return (
     <div className="space-y-6">
       {/* Portfolio Overview */}
-      <Card className="bg-card/50 border-border/50">
+      <Card className="glass-card bg-card/60 border-border/40">
         <CardContent className="p-6">
           <div className="flex items-start justify-between mb-6">
             <div>
@@ -121,7 +121,7 @@ export function PortfolioTab({ tokenBalances, nfts, allTokens, addressDetails }:
 
       {/* Tokens List */}
       {subTab === 'tokens' && (
-        <Card className="bg-card/50 border-border/50">
+        <Card className="glass-card bg-card/60 border-border/40">
           <CardContent className="p-4">
             <div className="space-y-2">
               {erc20Tokens.map((token) => (
@@ -152,7 +152,7 @@ export function PortfolioTab({ tokenBalances, nfts, allTokens, addressDetails }:
 
       {/* NFTs List */}
       {subTab === 'nfts' && (
-        <Card className="bg-card/50 border-border/50">
+        <Card className="glass-card bg-card/60 border-border/40">
           <CardContent className="p-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {nfts.map((nft) => (
@@ -178,7 +178,7 @@ export function PortfolioTab({ tokenBalances, nfts, allTokens, addressDetails }:
 
       {/* Overview sub-tab shows nothing additional (already shown in overview card) */}
       {subTab === 'overview' && (
-        <Card className="bg-card/50 border-border/50">
+        <Card className="glass-card bg-card/60 border-border/40">
           <CardContent className="p-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="text-center p-4 rounded-lg bg-secondary/30">
