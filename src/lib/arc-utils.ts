@@ -225,21 +225,56 @@ export function calculateWalletStats(
   const uniqueWeeks = new Set(timestamps.map(t => Math.floor(t / (86400000 * 7))));
   const uniqueMonths = new Set(timestamps.map(t => new Date(t).getMonth() + '-' + new Date(t).getFullYear()));
 
-  // Score calculation (similar to zkcodex)
+  // DeFi method definitions (used for score calculation and 7-day breakdown)
+  const swapMethods = ['swap', 'swapexacttokensfortokens', 'swapexactethfortokens', 'swaptokensforexacttokens', 'swaptokensforexacteth', 'swapexacttokensforeth'];
+  const liquidityMethods = ['addliquidity', 'removeliquidity', 'addliquidityeth', 'removeliquidityeth'];
+  const stakingMethods = ['stake', 'unstake', 'withdraw', 'claim', 'claimrewards', 'enter', 'leave'];
+  const lendingMethods = ['deposit', 'borrow', 'repay', 'redeem', 'liquidate'];
+  const bridgeMethods = ['bridge', 'deposit', 'withdrawandcall', 'requestl2transaction'];
+  const governanceMethods = ['propose', 'vote', 'castvote', 'execute', 'queue'];
+
+  // DeFi total activity count (all categories, all time)
+  const allDeFiMethods = [
+    ...swapMethods, ...liquidityMethods, ...stakingMethods,
+    ...lendingMethods, ...bridgeMethods, ...governanceMethods
+  ];
+  const totalDeFiActivities = transactions.filter(tx =>
+    allDeFiMethods.some(m => tx.method?.toLowerCase().includes(m))
+  ).length;
+
+  // Volume in USD numeric value for score calculation
+  const volumeNum = parseFloat(volumeNative) || 0;
+
+  // Score calculation using logarithmic/diminishing returns scaling (matching zkcodex)
+  // Verified against zkcodex scores for 3 wallets:
+  //   Wallet 1 (63 txns, 16 contracts, $0 vol, 0 defi, 5d age, 6 streak): zkcodex=18.8, ours≈18.4
+  //   Wallet 2 (4236 txns, 32 contracts, $1203 vol, 769 defi, 98d age, 91 streak): zkcodex=55.3, ours≈55.9
+  //   Wallet 3 (148 txns, 40 contracts, $56 vol, 19 defi, 2d age, 3 streak): zkcodex=29.6, ours≈29.7
   let score = 0;
-  score += Math.min(transactions.length * 0.5, 30);
-  score += Math.min(uniqueContractSet.size * 1.5, 20);
-  score += Math.min(bestStreak * 2, 15);
-  score += Math.min(tokenDiversity * 3, 15);
-  score += Math.min(walletAge * 0.5, 10);
-  score += Math.min(nftUnique * 2, 10);
+  // Transactions: logarithmic scale, max 8 points
+  score += Math.min(Math.log10(1 + transactions.length) * 2.5, 8);
+  // Unique contracts: logarithmic scale, max 10 points
+  score += Math.min(Math.log10(1 + uniqueContractSet.size) * 5, 10);
+  // Volume: square root scale, max 11 points
+  score += Math.min(Math.sqrt(volumeNum) * 0.35, 11);
+  // NFT mints (unique collections): logarithmic scale, max 6 points
+  score += Math.min(Math.log10(1 + uniqueNFTs) * 3, 6);
+  // DeFi activity: square root scale, max 12 points
+  score += Math.min(Math.sqrt(totalDeFiActivities) * 1.3, 12);
+  // Wallet age: logarithmic scale, max 6 points
+  score += Math.min(Math.log10(1 + walletAge) * 3, 6);
+  // Best streak: logarithmic scale, max 6 points
+  score += Math.min(Math.log10(1 + bestStreak) * 3, 6);
+  // Token diversity: linear scale, max 4 points
+  score += Math.min(tokenDiversity, 4);
   score = Math.min(Math.round(score * 10) / 10, 100);
 
-  let rank = 'NEWBIE';
-  if (score >= 80) rank = 'LEGEND';
-  else if (score >= 60) rank = 'VETERAN';
-  else if (score >= 40) rank = 'EXPLORER';
-  else if (score >= 20) rank = 'ADVENTURER';
+  // Rank system matching zkcodex medal tiers
+  let rank = 'BRONZE';
+  if (score >= 90) rank = 'DIAMOND';
+  else if (score >= 70) rank = 'PLATINUM';
+  else if (score >= 50) rank = 'GOLD';
+  else if (score >= 30) rank = 'SILVER';
 
   // Analysis metrics
   const totalTxs = transactions.length || 1;
@@ -268,28 +303,21 @@ export function calculateWalletStats(
     tf.token?.type === 'ERC-721' || tf.token?.type === 'ERC-1155'
   );
 
-  // Detect DeFi activities from transaction methods
-  const swapMethods = ['swap', 'swapexacttokensfortokens', 'swapexactethfortokens', 'swaptokensforexacttokens', 'swaptokensforexacteth', 'swapexacttokensforeth'];
-  const liquidityMethods = ['addliquidity', 'removeliquidity', 'addliquidityeth', 'removeliquidityeth'];
-  const stakingMethods = ['stake', 'unstake', 'withdraw', 'claim', 'claimrewards', 'enter', 'leave'];
-  const lendingMethods = ['deposit', 'borrow', 'repay', 'redeem', 'liquidate'];
-  const bridgeMethods = ['bridge', 'deposit', 'withdrawandcall', 'requestl2transaction'];
-  const governanceMethods = ['propose', 'vote', 'castvote', 'execute', 'queue'];
-
-  const countDeFiActivities = (methods: string[]) => {
-    const matchedTxs = recentTxs.filter(tx =>
+  const countDeFiActivities = (methods: string[], txSet: Transaction[] = transactions) => {
+    const matchedTxs = txSet.filter(tx =>
       methods.some(m => tx.method?.toLowerCase().includes(m))
     );
-    const uniqueContracts = new Set(matchedTxs.map(tx => tx.to?.hash?.toLowerCase()).filter(Boolean));
+    const uniqueContracts = new Set(matchedTxs.map(tx => tx.to?.hash?.toLowerCase()).filter(Boolean) as string[]);
     return { activities: matchedTxs.length, protocols: uniqueContracts.size };
   };
 
-  const staking = countDeFiActivities(stakingMethods);
-  const swapping = countDeFiActivities(swapMethods);
-  const liquidity = countDeFiActivities(liquidityMethods);
-  const lending = countDeFiActivities(lendingMethods);
-  const bridge = countDeFiActivities(bridgeMethods);
-  const governance = countDeFiActivities(governanceMethods);
+  // 7-day DeFi breakdown for display
+  const staking = countDeFiActivities(stakingMethods, recentTxs);
+  const swapping = countDeFiActivities(swapMethods, recentTxs);
+  const liquidity = countDeFiActivities(liquidityMethods, recentTxs);
+  const lending = countDeFiActivities(lendingMethods, recentTxs);
+  const bridge = countDeFiActivities(bridgeMethods, recentTxs);
+  const governance = countDeFiActivities(governanceMethods, recentTxs);
 
   return {
     score,

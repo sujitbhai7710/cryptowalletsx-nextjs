@@ -9,9 +9,9 @@ interface Props {
 }
 
 function getHealthColor(score: number): string {
-  if (score >= 60) return '#06b6d4'; // cyan/green
-  if (score >= 30) return '#f59e0b'; // yellow
-  return '#f43f5e'; // red
+  if (score >= 60) return '#06b6d4';
+  if (score >= 30) return '#f59e0b';
+  return '#f43f5e';
 }
 
 function getHealthLabel(score: number): string {
@@ -23,23 +23,27 @@ function getHealthLabel(score: number): string {
 }
 
 export function WalletHealthScore({ stats }: Props) {
-  // Calculate sub-scores
-  const activityScore = Math.min(Math.round(stats.totalTransactions * 0.5), 40);
+  // Calculate sub-scores using logarithmic scaling (matching main score system)
+  const activityScore = Math.min(Math.round(Math.log10(1 + stats.totalTransactions) * 10), 35);
   const diversityScore = Math.min(Math.round(
-    (stats.uniqueContracts * 1 + stats.tokenDiversity * 2 + stats.nftUnique * 1) / 3
-  ), 30);
+    Math.log10(1 + stats.uniqueContracts) * 8 +
+    Math.log10(1 + stats.tokenDiversity) * 5 +
+    Math.log10(1 + stats.nftUnique) * 4
+  ), 35);
   const consistencyScore = Math.min(Math.round(
-    (stats.bestStreak * 2 + stats.daysActive * 0.2 + (stats.walletAge > 0 ? 5 : 0)) / 3
+    Math.log10(1 + stats.bestStreak) * 6 +
+    Math.log10(1 + stats.daysActive) * 4 +
+    (stats.walletAge > 0 ? Math.log10(1 + stats.walletAge) * 5 : 0)
   ), 30);
-  
+
   const healthScore = Math.min(activityScore + diversityScore + consistencyScore, 100);
   const color = getHealthColor(healthScore);
   const circumference = 2 * Math.PI * 52;
   const strokeDashoffset = circumference - (healthScore / 100) * circumference;
 
   const subScores = [
-    { label: 'Activity', score: activityScore, max: 40, weight: '40%' },
-    { label: 'Diversity', score: diversityScore, max: 30, weight: '30%' },
+    { label: 'Activity', score: activityScore, max: 35, weight: '35%' },
+    { label: 'Diversity', score: diversityScore, max: 35, weight: '35%' },
     { label: 'Consistency', score: consistencyScore, max: 30, weight: '30%' },
   ];
 

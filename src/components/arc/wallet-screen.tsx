@@ -161,7 +161,9 @@ export function WalletScreen() {
 
   const handleShareTwitter = useCallback(() => {
     if (!walletStats) return;
-    const tweet = `🚀 My Arc Testnet Stats on @ChainScope\n\n📊 Score: ${walletStats.score}/100 | Rank: ${walletStats.rank}\n🔄 Transactions: ${walletStats.totalTransactions}\n💸 Balance: ${walletStats.balanceUSD}\n🏗️ Contracts: ${walletStats.uniqueContracts}\n\nCheck yours → ${typeof window !== 'undefined' ? window.location.href : ''}`;
+    const rankEmojis: Record<string, string> = { BRONZE: '🥉', SILVER: '🥈', GOLD: '🥇', PLATINUM: '💎', DIAMOND: '💠' };
+    const medal = rankEmojis[walletStats.rank] || '🥉';
+    const tweet = `🚀 My Arc Testnet Stats on ChainScope\n\n${medal} Score: ${walletStats.score}/100 | Rank: ${walletStats.rank}\n🔄 Transactions: ${walletStats.totalTransactions}\n💸 Balance: ${walletStats.balanceUSD}\n🏗️ Contracts: ${walletStats.uniqueContracts}\n🔗 DeFi: ${walletStats.stakingActivities + walletStats.swapActivities + walletStats.liquidityActivities + walletStats.bridgeActivities} activities\n\nCheck yours → ${typeof window !== 'undefined' ? window.location.origin + '/arc' : ''}`;
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweet)}`;
     window.open(url, '_blank');
   }, [walletStats]);

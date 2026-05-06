@@ -2,29 +2,55 @@
 
 import { motion } from 'framer-motion';
 import { Search, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { isValidEvmAddress } from '@/lib/arc-utils';
+
+const tools = [
+  { name: 'Arc Testnet Stats', path: '/arc', keywords: ['arc', 'testnet', 'wallet', 'stats', 'analytics', 'score', 'usdc'] },
+  { name: 'Airdrop Tracker', path: '#', keywords: ['airdrop', 'claim', 'token', 'free', 'reward'] },
+  { name: 'Bridge Analytics', path: '#', keywords: ['bridge', 'cross-chain', 'transfer', 'l2'] },
+  { name: 'Wallet Profiler', path: '#', keywords: ['wallet', 'profile', 'risk', 'analysis', 'score'] },
+  { name: 'Token Explorer', path: '#', keywords: ['token', 'price', 'holder', 'volume', 'market'] },
+  { name: 'DeFi Monitor', path: '#', keywords: ['defi', 'yield', 'tvl', 'protocol', 'farm', 'stake'] },
+];
 
 export function HeroSection() {
-  const [searchAddress, setSearchAddress] = useState('');
-  const [error, setError] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedIndex, setSelectedIndex] = useState(-1);
   const router = useRouter();
 
-  const handleSearch = () => {
-    const addr = searchAddress.trim();
-    if (!addr) {
-      setError('Please enter a wallet address');
-      return;
+  const filteredTools = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const q = searchQuery.toLowerCase().trim();
+    return tools.filter(tool =>
+      tool.name.toLowerCase().includes(q) ||
+      tool.keywords.some(k => k.includes(q))
+    );
+  }, [searchQuery]);
+
+  const handleSelect = (path: string) => {
+    setSearchQuery('');
+    if (path !== '#') {
+      router.push(path);
     }
-    if (!isValidEvmAddress(addr)) {
-      setError('Invalid EVM address format. Must start with 0x and be 42 characters.');
-      return;
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && filteredTools.length > 0) {
+      const idx = selectedIndex >= 0 ? selectedIndex : 0;
+      handleSelect(filteredTools[idx].path);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedIndex(prev => Math.min(prev + 1, filteredTools.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedIndex(prev => Math.max(prev - 1, 0));
+    } else if (e.key === 'Escape') {
+      setSearchQuery('');
+      setSelectedIndex(-1);
     }
-    setError('');
-    router.push(`/arc?address=${addr}`);
   };
 
   return (
@@ -71,36 +97,70 @@ export function HeroSection() {
             Deep wallet analytics, airdrop tracking, and cross-chain insights — all in one place.
           </p>
 
-          {/* Search bar */}
+          {/* Tool search bar */}
           <div className="max-w-2xl mx-auto">
-            <div className="flex gap-2 p-2 bg-card/80 border border-border/50 rounded-2xl shadow-lg shadow-cyan-500/5 backdrop-blur-xl">
-              <Input
-                value={searchAddress}
-                onChange={(e) => {
-                  setSearchAddress(e.target.value);
-                  setError('');
-                }}
-                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                placeholder="Enter any wallet address to analyze..."
-                className="flex-1 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 text-sm sm:text-base"
-              />
-              <Button
-                onClick={handleSearch}
-                className="bg-gradient-to-r from-cyan-500 to-teal-600 hover:from-cyan-600 hover:to-teal-700 text-white px-6 rounded-xl shadow-md shadow-cyan-500/25"
-              >
-                <Search className="w-4 h-4 mr-2" />
-                Analyze
-              </Button>
+            <div className="relative">
+              <div className="flex gap-2 p-2 bg-card/80 border border-border/50 rounded-2xl shadow-lg shadow-cyan-500/5 backdrop-blur-xl">
+                <Input
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSelectedIndex(-1);
+                  }}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Search tools... (e.g., Arc, Airdrop, DeFi)"
+                  className="flex-1 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 text-sm sm:text-base"
+                />
+                <Button
+                  onClick={() => {
+                    if (filteredTools.length > 0) handleSelect(filteredTools[0].path);
+                  }}
+                  className="bg-gradient-to-r from-cyan-500 to-teal-600 hover:from-cyan-600 hover:to-teal-700 text-white px-6 rounded-xl shadow-md shadow-cyan-500/25"
+                >
+                  <Search className="w-4 h-4 mr-2" />
+                  Search
+                </Button>
+              </div>
+
+              {/* Search results dropdown */}
+              {filteredTools.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="absolute top-full left-0 right-0 mt-2 bg-card border border-border/50 rounded-xl shadow-xl backdrop-blur-xl overflow-hidden z-50"
+                >
+                  {filteredTools.map((tool, idx) => (
+                    <button
+                      key={tool.name}
+                      onClick={() => handleSelect(tool.path)}
+                      onMouseEnter={() => setSelectedIndex(idx)}
+                      className={`w-full text-left px-4 py-3 flex items-center justify-between transition-colors ${
+                        idx === selectedIndex ? 'bg-cyan-500/10' : 'hover:bg-secondary/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/20 to-teal-500/20 flex items-center justify-center">
+                          <Zap className="w-4 h-4 text-cyan-500" />
+                        </div>
+                        <div>
+                          <span className="text-sm font-medium">{tool.name}</span>
+                          <div className="flex gap-1 mt-0.5">
+                            {tool.keywords.slice(0, 3).map(k => (
+                              <span key={k} className="text-[10px] px-1.5 py-0.5 rounded bg-secondary/60 text-muted-foreground">
+                                {k}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <span className={`text-xs font-medium ${tool.path !== '#' ? 'text-cyan-500' : 'text-amber-500'}`}>
+                        {tool.path !== '#' ? 'LIVE' : 'SOON'}
+                      </span>
+                    </button>
+                  ))}
+                </motion.div>
+              )}
             </div>
-            {error && (
-              <motion.p
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-destructive text-sm mt-2"
-              >
-                {error}
-              </motion.p>
-            )}
           </div>
 
           {/* Quick stats row */}
