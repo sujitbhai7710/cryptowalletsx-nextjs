@@ -1,3 +1,4 @@
+export const runtime = 'edge';
 import { NextRequest, NextResponse } from 'next/server';
 
 const ARC_API_BASE = 'https://testnet.arcscan.app/api/v2';

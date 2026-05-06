@@ -1,3 +1,4 @@
+export const runtime = 'edge';
 import { NextRequest, NextResponse } from 'next/server';
 
 const SIMPLECHAIN_API_BASE = 'https://testnet-explorer.simplechain.com/api/v2';
