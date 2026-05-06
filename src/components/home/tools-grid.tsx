@@ -21,12 +21,12 @@ const tools = [
   },
   {
     icon: Droplets,
-    name: 'Airdrop Tracker',
-    description: 'Track upcoming and active airdrops across chains',
-    status: 'COMING SOON' as const,
-    href: '#',
-    gradient: 'from-rose-500 to-pink-600',
-    glowColor: 'rose',
+    name: 'SimpleChain Stats',
+    description: 'Comprehensive SimpleChain testnet wallet analytics with real-time data',
+    status: 'LIVE' as const,
+    href: '/simplechain',
+    gradient: 'from-emerald-500 to-green-600',
+    glowColor: 'emerald',
   },
   {
     icon: GitBranch,

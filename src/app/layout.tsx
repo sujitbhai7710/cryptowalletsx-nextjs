@@ -16,11 +16,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ChainScope - Your Multi-Chain Analytics Powerhouse",
-  description: "Deep wallet analytics, airdrop tracking, and cross-chain insights. Comprehensive blockchain tools for Arc Testnet and beyond.",
-  keywords: ["ChainScope", "blockchain", "wallet analytics", "airdrop tracker", "Arc Testnet", "USDC", "EVM", "web3", "multi-chain"],
+  title: "CryptoWalletsX - Multi-Chain Blockchain Analytics Platform",
+  description: "CryptoWalletsX provides deep wallet analytics, airdrop tracking, and cross-chain insights. Comprehensive blockchain tools for Arc Testnet, SimpleChain, and beyond.",
+  keywords: ["CryptoWalletsX", "cryptowalletsx.com", "blockchain", "wallet analytics", "airdrop tracker", "Arc Testnet", "SimpleChain", "SRW", "USDC", "EVM", "web3", "multi-chain", "testnet"],
   icons: {
     icon: "/logo.svg",
+  },
+  metadataBase: new URL('https://cryptowalletsx.com'),
+  openGraph: {
+    title: "CryptoWalletsX - Multi-Chain Blockchain Analytics",
+    description: "Deep wallet analytics, airdrop tracking, and cross-chain insights for Arc Testnet, SimpleChain and more.",
+    url: 'https://cryptowalletsx.com',
+    siteName: 'CryptoWalletsX',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "CryptoWalletsX - Multi-Chain Blockchain Analytics",
+    description: "Deep wallet analytics, airdrop tracking, and cross-chain insights for Arc Testnet, SimpleChain and more.",
   },
 };
 

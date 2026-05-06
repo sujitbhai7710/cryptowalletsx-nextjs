@@ -163,7 +163,7 @@ export function WalletScreen() {
     if (!walletStats) return;
     const rankEmojis: Record<string, string> = { BRONZE: '🥉', SILVER: '🥈', GOLD: '🥇', PLATINUM: '💎', DIAMOND: '💠' };
     const medal = rankEmojis[walletStats.rank] || '🥉';
-    const tweet = `🚀 My Arc Testnet Stats on ChainScope\n\n${medal} Score: ${walletStats.score}/100 | Rank: ${walletStats.rank}\n🔄 Transactions: ${walletStats.totalTransactions}\n💸 Balance: ${walletStats.balanceUSD}\n🏗️ Contracts: ${walletStats.uniqueContracts}\n🔗 DeFi: ${walletStats.stakingActivities + walletStats.swapActivities + walletStats.liquidityActivities + walletStats.bridgeActivities} activities\n\nCheck yours → ${typeof window !== 'undefined' ? window.location.origin + '/arc' : ''}`;
+    const tweet = `🚀 My Arc Testnet Stats on CryptoWalletsX\n\n${medal} Score: ${walletStats.score}/100 | Rank: ${walletStats.rank}\n🔄 Transactions: ${walletStats.totalTransactions}\n💸 Balance: ${walletStats.balanceUSD}\n🏗️ Contracts: ${walletStats.uniqueContracts}\n🔗 DeFi: ${walletStats.stakingActivities + walletStats.swapActivities + walletStats.liquidityActivities + walletStats.bridgeActivities} activities\n\nCheck yours → ${typeof window !== 'undefined' ? window.location.origin + '/arc' : ''}`;
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweet)}`;
     window.open(url, '_blank');
   }, [walletStats]);
@@ -342,7 +342,7 @@ export function WalletScreen() {
             <div className="w-5 h-5 rounded-md bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center">
               <Zap className="w-2.5 h-2.5 text-white" />
             </div>
-            <span className="text-xs gradient-text font-medium">ChainScope</span>
+            <span className="text-xs gradient-text font-medium">CryptoWalletsX</span>
           </div>
           <p className="text-xs text-muted-foreground">Chain ID: 5042002 • Data from Arcscan</p>
         </div>

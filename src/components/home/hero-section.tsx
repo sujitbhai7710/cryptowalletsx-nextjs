@@ -83,7 +83,7 @@ export function HeroSection() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8"
           >
             <Zap className="w-4 h-4 text-cyan-500" />
-            <span className="text-sm font-medium gradient-text">ChainScope</span>
+            <span className="text-sm font-medium gradient-text">CryptoWalletsX</span>
           </motion.div>
 
           {/* Main heading */}

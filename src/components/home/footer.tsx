@@ -13,7 +13,7 @@ export function Footer() {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center">
                 <Zap className="w-4 h-4 text-white" />
               </div>
-              <span className="font-bold text-lg gradient-text">ChainScope</span>
+              <span className="font-bold text-lg gradient-text">CryptoWalletsX</span>
             </div>
             <p className="text-xs text-muted-foreground">
               Powered by Blockscout &amp; Etherscan APIs
@@ -51,7 +51,7 @@ export function Footer() {
 
         <div className="mt-6 pt-4 border-t border-border/20 text-center">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} ChainScope. All rights reserved. Not financial advice.
+            © {new Date().getFullYear()} CryptoWalletsX. All rights reserved. Not financial advice.
           </p>
         </div>
       </div>

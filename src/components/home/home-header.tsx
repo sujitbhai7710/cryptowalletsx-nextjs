@@ -16,7 +16,7 @@ export function HomeHeader() {
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-cyan-500/25 transition-shadow">
             <Zap className="w-4 h-4 text-white" />
           </div>
-          <span className="font-bold text-lg gradient-text">ChainScope</span>
+          <span className="font-bold text-lg gradient-text">CryptoWalletsX</span>
           <Badge variant="secondary" className="hidden sm:flex gap-1 text-xs">
             <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
             Multi-Chain
@@ -28,6 +28,12 @@ export function HomeHeader() {
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-lg hover:bg-secondary/60"
           >
             Arc Testnet
+          </Link>
+          <Link
+            href="/simplechain"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-lg hover:bg-secondary/60"
+          >
+            SimpleChain
           </Link>
           <Button
             variant="ghost"

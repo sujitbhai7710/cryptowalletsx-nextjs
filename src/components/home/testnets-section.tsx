@@ -9,6 +9,7 @@ const testnets = [
   { name: 'Base Sepolia', chainId: '84532', status: 'LIVE' as const },
   { name: 'OP Sepolia', chainId: '11155420', status: 'LIVE' as const },
   { name: 'Citrea Testnet', chainId: '5115', status: 'LIVE' as const },
+  { name: 'SimpleChain Testnet', chainId: '1913', status: 'LIVE' as const },
   { name: 'Monad', chainId: '10143', status: 'COMING SOON' as const },
   { name: 'Zama', chainId: '—', status: 'COMING SOON' as const },
   { name: 'Fluent', chainId: '—', status: 'COMING SOON' as const },
