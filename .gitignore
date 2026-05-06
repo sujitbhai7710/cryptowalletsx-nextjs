@@ -1,8 +1,1 @@
-node_modules/
-.next/
-.dev/
-*.log
-.env
-.env.local
-.DS_Store
-theglitch/
+node_modules\n.next\nbuild\n.env\n.env.*\n!.env.example\npackage-lock.json\ndb/
